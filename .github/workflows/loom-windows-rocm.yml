@@ -83,6 +83,7 @@ jobs:
           $name = "loom-llama.cpp-${{ inputs.sha }}-windows-x64-rocm"
           New-Item -ItemType Directory -Path "pkg/$name/bin" -Force | Out-Null
           Copy-Item build/bin/llama-cli.exe, build/bin/llama-server.exe, build/bin/llama-mtmd-cli.exe, build/bin/llama-perplexity.exe "pkg/$name/bin/"
+          Copy-Item build/bin/*.dll "pkg/$name/bin/" -ErrorAction SilentlyContinue
           Copy-Item LICENSE, README.md, RUNNING.md "pkg/$name/"
           foreach ($d in @("amdhip64_7.dll", "rocm_kpack.dll", "amd_comgr.dll")) {
             $p = Join-Path $env:HIP_PATH "bin\$d"
